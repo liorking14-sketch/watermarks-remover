@@ -4,7 +4,7 @@
 	smoke-markdiffusion bootstrap-markdiffusion docker-markdiffusion-build docker-markdiffusion-help \
 	bench-synthid-text \
 	docker-core-build docker-core-help serve compose-up compose-up-heavy compose-check \
-	install-skill install-cursor-text-skill clean
+	install-skill install-claude-skill install-cursor-text-skill clean
 
 SCRIPTS := service/scripts
 PYTHON ?= $(shell if [ -x .venv/bin/python ]; then echo .venv/bin/python; else echo python3; fi)
@@ -124,6 +124,11 @@ install-skill:
 	mkdir -p $(HOME)/.grok/skills
 	ln -sfn $(CURDIR)/skills/remove-ai-marks $(HOME)/.grok/skills/remove-ai-marks
 	@echo "linked -> $(HOME)/.grok/skills/remove-ai-marks"
+
+install-claude-skill:
+	mkdir -p $(HOME)/.claude/skills
+	ln -sfn $(CURDIR)/skills/remove-ai-marks $(HOME)/.claude/skills/remove-ai-marks
+	@echo "linked -> $(HOME)/.claude/skills/remove-ai-marks"
 
 install-cursor-text-skill:
 	$(PYTHON) install_skill.py
